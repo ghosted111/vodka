@@ -1,0 +1,91 @@
+VODKA 0.5.3 + Night Smoke Fix - Setup
+=====================================
+
+This is VODKA 0.5.3 with one fix added from 0.5.5: smoke and explosions
+no longer turn red/orange at night or indoors (upstream issue #222).
+Nothing else from 0.5.4 or 0.5.5 is included.
+
+This download is only vodka.exe. You also need the official VODKA 0.5.3
+package (for the launcher, shaders and runtime files) and your own copy
+of the game files.
+
+
+REQUIREMENTS
+------------
+- Windows 10 or 11, 64-bit
+- An NVIDIA GeForce RTX graphics card (AMD and Intel are not supported)
+- A CPU with AVX2 (almost any Intel or AMD CPU from 2015 or later)
+- Your own game files (game_scarlett_master.exe and its folder)
+
+
+FRESH INSTALL
+-------------
+1. Download the official VODKA 0.5.3 package:
+   https://github.com/skuza-oss/vodka/releases/tag/v0.5.3
+   Get vodka-win64.zip.
+
+2. Extract vodka-win64.zip to a folder you can write to, OUTSIDE your
+   game folder. For example:  C:\Games\VODKA-0.5.3\
+
+3. Download vodka.exe from this release and copy it into that folder,
+   replacing the vodka.exe that came in the zip.
+
+4. Open vodka-launcher.exe (it must stay next to vodka.exe).
+   - Point it to your game folder.
+   - Let it install the runtimes it offers (DLSS, Streamline, etc.).
+   - Run the PC Setup page once if it asks.
+   - Press Play.
+
+5. If the launcher offers to UPDATE to a newer VODKA version, say NO.
+   Updating replaces this vodka.exe and the smoke fix goes with it
+   (you would be on the newer version instead of 0.5.3).
+
+
+ALREADY HAVE VODKA 0.5.3 INSTALLED?
+-----------------------------------
+1. Close VODKA and the launcher.
+2. Rename your old vodka.exe to vodka-0.5.3-original.exe (as a backup).
+3. Copy this vodka.exe into the same folder.
+4. Start the game the same way you always do.
+
+Your saves, settings, mods and shader cache are kept. Nothing else
+needs to change.
+
+
+FIRST START
+-----------
+The first start takes a few minutes longer than usual: the fix changes
+about 5% of the game's shaders, so those are compiled once. Every start
+after that is normal speed. You do NOT need to clear your shader cache.
+
+
+TO GO BACK TO STOCK 0.5.3
+-------------------------
+Delete this vodka.exe and rename vodka-0.5.3-original.exe back to
+vodka.exe (or re-extract it from the official vodka-win64.zip).
+
+
+CHECK THE DOWNLOAD (optional)
+-----------------------------
+In PowerShell, in the folder with vodka.exe:
+    Get-FileHash -Algorithm SHA256 .\vodka.exe
+It should print:
+    04F355195411E95E2FB1520D9CA755E40889514A1FF6805B0FAE8BE1616D36BC
+
+
+TROUBLESHOOTING
+---------------
+- Game will not start / crashes right away: make sure the launcher
+  installed the runtimes (step 4), and that you are using the 0.5.3
+  package, not a newer one, with this vodka.exe.
+- "Illegal instruction" or instant close with no log: your CPU lacks
+  AVX2. This build cannot run on it.
+- Smoke still red: confirm the hash above matches and that the launcher
+  did not update vodka.exe.
+
+
+SOURCE
+------
+Branch v0.5.3-smokefix in this repository: the official v0.5.3 code
+plus one commit with the fix (crates/larp-shader/src/emit/bitcode/opt.rs).
+Upstream project: https://github.com/skuza-oss/vodka
